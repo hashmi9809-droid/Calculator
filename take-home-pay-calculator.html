@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Take Home Pay Calculator 2024 | TaxlyHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html, body {
+  background: #0a1628 !important;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(249,115,22,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 90% 80%, rgba(14,165,233,0.10) 0%, transparent 50%) !important;
+  min-height: 100vh;
+  margin: 0; padding: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ALL CSS SCOPED UNDER #txhthp-calc — zero WP theme interference
+   All class names prefixed txhthp-
+   ═══════════════════════════════════════════════════════════════ */
+#txhthp-calc {
+  --txhthp-navy:       #0a1628;
+  --txhthp-navy2:      #0f2044;
+  --txhthp-orange:     #f97316;
+  --txhthp-orange2:    #fb923c;
+  --txhthp-teal:       #0ea5e9;
+  --txhthp-blue:       #1a56db;
+  --txhthp-green:      #10b981;
+  --txhthp-red:        #ef4444;
+  --txhthp-purple:     #8b5cf6;
+  --txhthp-text:       #e2e8f0;
+  --txhthp-muted:      #94a3b8;
+  --txhthp-border:     rgba(255,255,255,0.08);
+  --txhthp-card:       rgba(255,255,255,0.04);
+  --txhthp-input-bg:   rgba(255,255,255,0.06);
+  --txhthp-input-bdr:  rgba(255,255,255,0.12);
+  --txhthp-r:          12px;
+  --txhthp-rsm:        8px;
+  font-family: 'Sora', sans-serif;
+  background: var(--txhthp-navy);
+  color: var(--txhthp-text);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(249,115,22,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 90% 80%, rgba(14,165,233,0.10) 0%, transparent 50%);
+  min-height: 100vh;
+  border-radius: 4px;
+}
+#txhthp-calc *, #txhthp-calc *::before, #txhthp-calc *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+}
+
+/* ── WRAP ─────────────────────────────────────────────────── */
+#txhthp-calc .txhthp-wrap {
+  max-width: 1150px; margin: 0 auto; padding: 40px 20px 60px;
+}
+
+/* ── HEADER ───────────────────────────────────────────────── */
+#txhthp-calc .txhthp-header { text-align: center; margin-bottom: 36px; }
+#txhthp-calc .txhthp-badge {
+  display: inline-block;
+  background: rgba(249,115,22,0.15);
+  border: 1px solid rgba(249,115,22,0.35);
+  color: var(--txhthp-orange2);
+  font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 5px 14px;
+  border-radius: 50px; margin-bottom: 16px;
+}
+#txhthp-calc .txhthp-header h1 {
+  font-size: clamp(28px, 5vw, 46px); font-weight: 700; letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 30%, var(--txhthp-orange2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; line-height: 1.15;
+}
+#txhthp-calc .txhthp-header p {
+  color: var(--txhthp-muted); font-size: 15px; margin-top: 10px;
+  max-width: 540px; margin-left: auto; margin-right: auto; line-height: 1.6;
+}
+
+/* ── GRID ─────────────────────────────────────────────────── */
+#txhthp-calc .txhthp-grid {
+  display: grid; grid-template-columns: 420px 1fr;
+  gap: 20px; align-items: start;
+}
+@media (max-width: 900px) {
+  #txhthp-calc .txhthp-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  #txhthp-calc .txhthp-sg    { grid-template-columns: 1fr 1fr; }
+  #txhthp-calc .txhthp-pgrid { grid-template-columns: repeat(2,1fr); }
+}
+
+/* ── CARDS ────────────────────────────────────────────────── */
+#txhthp-calc .txhthp-card {
+  background: var(--txhthp-card);
+  border: 1px solid var(--txhthp-border);
+  border-radius: var(--txhthp-r);
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+#txhthp-calc .txhthp-card-title {
+  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--txhthp-muted);
+  margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+}
+#txhthp-calc .txhthp-card-title::before {
+  content: ''; display: block; width: 3px; height: 14px;
+  background: var(--txhthp-orange); border-radius: 3px; flex-shrink: 0;
+}
+
+/* ── INFO BANNER ─────────────────────────────────────────── */
+#txhthp-calc .txhthp-info {
+  background: rgba(249,115,22,0.07);
+  border: 1px solid rgba(249,115,22,0.2);
+  border-radius: var(--txhthp-rsm);
+  padding: 10px 14px; font-size: 12px;
+  color: rgba(249,115,22,0.9); line-height: 1.6; margin-bottom: 20px;
+}
+#txhthp-calc .txhthp-info strong { color: #fff; }
+
+/* ── FORM GROUPS ──────────────────────────────────────────── */
+#txhthp-calc .txhthp-fg { margin-bottom: 14px; }
+#txhthp-calc .txhthp-fg label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500;
+  color: var(--txhthp-muted); margin-bottom: 7px;
+}
+#txhthp-calc .txhthp-tip {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); font-size: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--txhthp-muted); position: relative; flex-shrink: 0;
+}
+#txhthp-calc .txhthp-tip:hover::after {
+  content: attr(data-tip); position: absolute; bottom: 22px; left: 50%;
+  transform: translateX(-50%); background: #1e3a5f; color: #fff;
+  font-size: 11px; padding: 7px 11px; border-radius: 6px;
+  white-space: normal; max-width: 240px; text-align: center;
+  line-height: 1.5; z-index: 100; pointer-events: none;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+#txhthp-calc .txhthp-row2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+#txhthp-calc .txhthp-iw { position: relative; }
+#txhthp-calc .txhthp-iw .txhthp-pfx {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--txhthp-muted); font-size: 14px;
+  font-family: 'JetBrains Mono', monospace; pointer-events: none; z-index: 1;
+}
+#txhthp-calc .txhthp-iw input,
+#txhthp-calc .txhthp-iw select {
+  width: 100%; background: var(--txhthp-input-bg);
+  border: 1px solid var(--txhthp-input-bdr);
+  border-radius: var(--txhthp-rsm);
+  padding: 11px 14px 11px 28px;
+  color: var(--txhthp-text); font-family: 'JetBrains Mono', monospace;
+  font-size: 14px; outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-appearance: none; appearance: none;
+}
+#txhthp-calc .txhthp-iw select {
+  padding-left: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; cursor: pointer;
+}
+#txhthp-calc .txhthp-iw input:focus,
+#txhthp-calc .txhthp-iw select:focus {
+  border-color: var(--txhthp-orange); background: rgba(249,115,22,0.07);
+}
+#txhthp-calc .txhthp-iw select option {
+  background-color: #0f2044; color: #e2e8f0;
+}
+#txhthp-calc .txhthp-iw select option:checked {
+  background-color: #f97316; color: #fff;
+}
+#txhthp-calc .txhthp-hours { display: none; }
+#txhthp-calc .txhthp-hours.show { display: block; }
+
+/* ── FILING STATUS TABS ───────────────────────────────────── */
+#txhthp-calc .txhthp-tabs {
+  display: flex; background: rgba(255,255,255,0.04);
+  border: 1px solid var(--txhthp-border);
+  border-radius: var(--txhthp-rsm); overflow: hidden; margin-bottom: 14px;
+}
+#txhthp-calc .txhthp-tab {
+  flex: 1; padding: 9px 6px; font-family: 'Sora', sans-serif;
+  font-size: 12px; font-weight: 500; color: var(--txhthp-muted);
+  background: transparent; border: none; cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+#txhthp-calc .txhthp-tab.active { background: var(--txhthp-orange); color: #fff; }
+
+/* ── SECTION LABEL ────────────────────────────────────────── */
+#txhthp-calc .txhthp-sec-lbl {
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--txhthp-muted);
+  margin: 18px 0 12px; display: flex; align-items: center; gap: 10px;
+}
+#txhthp-calc .txhthp-sec-lbl::after {
+  content: ''; flex: 1; height: 1px; background: var(--txhthp-border);
+}
+
+/* ── ADVANCED TOGGLE ──────────────────────────────────────── */
+#txhthp-calc .txhthp-toggle {
+  background: none; border: 1px dashed rgba(255,255,255,0.12);
+  border-radius: var(--txhthp-rsm); color: var(--txhthp-teal);
+  font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 500;
+  padding: 9px 14px; width: 100%; cursor: pointer;
+  margin-top: 4px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; transition: background 0.2s;
+}
+#txhthp-calc .txhthp-toggle:hover { background: rgba(14,165,233,0.06); }
+#txhthp-calc .txhthp-toggle .txhthp-arrow { transition: transform 0.3s; font-size: 12px; }
+#txhthp-calc .txhthp-toggle.open .txhthp-arrow { transform: rotate(180deg); }
+#txhthp-calc .txhthp-adv { display: none; animation: txhthpFade 0.3s ease; }
+#txhthp-calc .txhthp-adv.open { display: block; }
+@keyframes txhthpFade {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CALCULATE BUTTON ─────────────────────────────────────── */
+#txhthp-calc .txhthp-btn {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--txhthp-orange), var(--txhthp-orange2));
+  border: none; border-radius: var(--txhthp-rsm); color: #fff;
+  font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600;
+  cursor: pointer; margin-top: 8px; letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.15s;
+  box-shadow: 0 4px 20px rgba(249,115,22,0.3);
+}
+#txhthp-calc .txhthp-btn:hover  { opacity: 0.92; transform: translateY(-1px); }
+#txhthp-calc .txhthp-btn:active { transform: translateY(0); }
+
+/* ── RESET ────────────────────────────────────────────────── */
+#txhthp-calc .txhthp-reset {
+  background: none; border: none; color: var(--txhthp-muted);
+  font-family: 'Sora', sans-serif; font-size: 12px; cursor: pointer;
+  text-decoration: underline; margin-top: 8px; display: block;
+  width: 100%; text-align: center; opacity: 0.7; transition: opacity 0.2s;
+}
+#txhthp-calc .txhthp-reset:hover { opacity: 1; }
+
+/* ── RESULTS COLUMN ───────────────────────────────────────── */
+#txhthp-calc .txhthp-results { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── SUMMARY BOXES ────────────────────────────────────────── */
+#txhthp-calc .txhthp-sg {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+#txhthp-calc .txhthp-sb {
+  background: var(--txhthp-card);
+  border: 1px solid var(--txhthp-border);
+  border-radius: var(--txhthp-r); padding: 18px;
+  position: relative; overflow: hidden;
+}
+#txhthp-calc .txhthp-sb::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+#txhthp-calc .txhthp-sb.s-net::before    { background: linear-gradient(90deg, var(--txhthp-orange), var(--txhthp-orange2)); }
+#txhthp-calc .txhthp-sb.s-annual::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+#txhthp-calc .txhthp-sb.s-fica::before   { background: linear-gradient(90deg, var(--txhthp-teal), #06b6d4); }
+#txhthp-calc .txhthp-sb.s-rate::before   { background: linear-gradient(90deg, var(--txhthp-purple), #a78bfa); }
+#txhthp-calc .txhthp-sb-lbl {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--txhthp-muted); margin-bottom: 6px;
+}
+#txhthp-calc .txhthp-amount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px; font-weight: 500; color: var(--txhthp-text);
+}
+#txhthp-calc .txhthp-amount.orange { color: var(--txhthp-orange2); }
+#txhthp-calc .txhthp-amount.green  { color: var(--txhthp-green); }
+#txhthp-calc .txhthp-amount.red    { color: var(--txhthp-red); }
+#txhthp-calc .txhthp-amount.blue   { color: var(--txhthp-teal); }
+#txhthp-calc .txhthp-sub { font-size: 11px; color: var(--txhthp-muted); margin-top: 4px; }
+
+/* ── PAY SPLIT VISUAL BAR ─────────────────────────────────── */
+#txhthp-calc .txhthp-split-wrap {
+  background: var(--txhthp-card);
+  border: 1px solid var(--txhthp-border);
+  border-radius: var(--txhthp-r); padding: 18px 20px;
+}
+#txhthp-calc .txhthp-split-title {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+  color: var(--txhthp-muted); margin-bottom: 12px; text-transform: uppercase;
+}
+#txhthp-calc .txhthp-bar {
+  display: flex; height: 22px; border-radius: 8px;
+  overflow: hidden; gap: 2px; margin-bottom: 12px;
+}
+#txhthp-calc .txhthp-bseg {
+  height: 100%; border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.92);
+  white-space: nowrap; overflow: hidden; min-width: 0;
+  transition: width 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+#txhthp-calc .txhthp-legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+#txhthp-calc .txhthp-legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 10px; color: var(--txhthp-muted);
+}
+#txhthp-calc .txhthp-legend-dot {
+  width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0;
+}
+
+/* ── BREAKDOWN TABLE ──────────────────────────────────────── */
+#txhthp-calc .txhthp-bk-card { padding: 20px 24px; }
+#txhthp-calc .txhthp-bk-title {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+  color: var(--txhthp-text); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+#txhthp-calc .txhthp-bk-title span {
+  font-size: 11px; font-weight: 500; color: var(--txhthp-muted); letter-spacing: 0;
+}
+
+/* Column header row */
+#txhthp-calc .txhthp-col-hdr {
+  display: grid; grid-template-columns: 1fr 110px 110px;
+  padding: 4px 6px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 4px;
+}
+#txhthp-calc .txhthp-col-hdr span {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--txhthp-muted);
+  text-align: right;
+}
+#txhthp-calc .txhthp-col-hdr span:first-child { text-align: left; }
+
+/* Data rows */
+#txhthp-calc .txhthp-brow {
+  display: grid; grid-template-columns: 1fr 110px 110px;
+  padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,0.05);
+  border-radius: 4px; font-size: 12px; transition: background 0.15s;
+  align-items: center;
+}
+#txhthp-calc .txhthp-brow:hover { background: rgba(255,255,255,0.03); }
+#txhthp-calc .txhthp-brow:last-child { border-bottom: none; }
+#txhthp-calc .txhthp-brow.total {
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px; border-bottom: none;
+  margin: 3px 0; padding: 8px 6px;
+}
+#txhthp-calc .txhthp-brow.total .txhthp-bl { color: var(--txhthp-text); font-weight: 600; font-size: 13px; }
+#txhthp-calc .txhthp-brow.total .txhthp-bv { font-size: 13px; }
+#txhthp-calc .txhthp-brow.net {
+  background: rgba(249,115,22,0.08);
+  border: 1px solid rgba(249,115,22,0.2);
+  border-radius: 8px; margin: 6px 0; padding: 10px 6px;
+}
+
+#txhthp-calc .txhthp-bl {
+  color: var(--txhthp-muted); display: flex;
+  align-items: center; gap: 5px; line-height: 1.3;
+}
+#txhthp-calc .txhthp-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--txhthp-border); flex-shrink: 0;
+}
+#txhthp-calc .txhthp-bv {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; font-weight: 500; color: var(--txhthp-text);
+  text-align: right; white-space: nowrap;
+}
+#txhthp-calc .txhthp-bv.green  { color: var(--txhthp-green); }
+#txhthp-calc .txhthp-bv.red    { color: var(--txhthp-red); }
+#txhthp-calc .txhthp-bv.blue   { color: var(--txhthp-teal); }
+#txhthp-calc .txhthp-bv.orange { color: var(--txhthp-orange2); }
+#txhthp-calc .txhthp-bv.muted  { color: var(--txhthp-muted); }
+#txhthp-calc .txhthp-bv.purple { color: var(--txhthp-purple); }
+
+#txhthp-calc .txhthp-div { height: 1px; background: rgba(255,255,255,0.08); margin: 4px 0; }
+
+/* ── EMPTY STATE ──────────────────────────────────────────── */
+#txhthp-calc .txhthp-empty { text-align: center; padding: 40px 20px; color: var(--txhthp-muted); }
+#txhthp-calc .txhthp-empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.4; }
+#txhthp-calc .txhthp-empty p { font-size: 13px; }
+
+/* ── RATE BAR ─────────────────────────────────────────────── */
+#txhthp-calc .txhthp-rb-wrap { margin-top: 14px; }
+#txhthp-calc .txhthp-rb-lbl {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--txhthp-muted); margin-bottom: 5px;
+}
+#txhthp-calc .txhthp-rb {
+  height: 6px; background: rgba(255,255,255,0.07);
+  border-radius: 10px; overflow: hidden;
+}
+#txhthp-calc .txhthp-rb-fill {
+  height: 100%; border-radius: 10px;
+  background: linear-gradient(90deg, var(--txhthp-orange), var(--txhthp-orange2));
+  transition: width 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ── TAG ──────────────────────────────────────────────────── */
+#txhthp-calc .txhthp-tag {
+  font-size: 10px; border-radius: 4px; padding: 2px 6px;
+  margin-left: 4px; font-weight: 600;
+}
+#txhthp-calc .txhthp-tag.note {
+  background: rgba(14,165,233,0.12);
+  border: 1px solid rgba(14,165,233,0.25);
+  color: var(--txhthp-teal);
+}
+#txhthp-calc .txhthp-tag.warn {
+  background: rgba(249,115,22,0.15);
+  border: 1px solid rgba(249,115,22,0.3);
+  color: var(--txhthp-orange2);
+}
+
+/* ── DISCLAIMER ───────────────────────────────────────────── */
+#txhthp-calc .txhthp-disclaimer {
+  background: rgba(245,158,11,0.07);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--txhthp-rsm);
+  padding: 12px 16px; font-size: 12px;
+  color: rgba(245,158,11,0.85); line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div id="txhthp-calc">
+  <div class="txhthp-wrap">
+
+    <!-- HEADER -->
+    <div class="txhthp-header">
+      <div class="txhthp-badge">🇺🇸 Free Tool · TaxlyHub.site</div>
+      <h1>Take Home Pay Calculator</h1>
+      <p>See exactly how much of your paycheck you actually keep — after federal tax, state tax, Social Security, Medicare, and all deductions. Updated for 2024 tax year.</p>
+    </div>
+
+    <div class="txhthp-grid">
+
+      <!-- ══ LEFT: INPUT PANEL ══════════════════════════════ -->
+      <div>
+        <div class="txhthp-card">
+          <div class="txhthp-card-title">Your Pay Details</div>
+
+          <div class="txhthp-info">
+            Enter your gross (before-tax) pay. The calculator handles federal withholding, <strong>real state tax brackets</strong> for all 50 states, FICA (SS + Medicare), and your pre-tax deductions.
+          </div>
+
+          <!-- Gross Pay + Frequency -->
+          <div class="txhthp-row2">
+            <div class="txhthp-fg">
+              <label>Gross Pay <span class="txhthp-tip" data-tip="Your pay before any taxes or deductions are taken out. Enter the amount per your selected pay period.">?</span></label>
+              <div class="txhthp-iw">
+                <span class="txhthp-pfx">$</span>
+                <input type="number" id="txhthp-grossPay" placeholder="0" min="0">
+              </div>
+            </div>
+            <div class="txhthp-fg">
+              <label>Pay Period</label>
+              <div class="txhthp-iw">
+                <select id="txhthp-payFreq">
+                  <option value="annual">Annual</option>
+                  <option value="monthly">Monthly (12×)</option>
+                  <option value="semimonthly">Semi-Monthly (24×)</option>
+                  <option value="biweekly" selected>Bi-Weekly (26×)</option>
+                  <option value="weekly">Weekly (52×)</option>
+                  <option value="hourly">Hourly</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours/week — shown only when Hourly selected -->
+          <div class="txhthp-fg txhthp-hours" id="txhthp-hoursRow">
+            <label>Hours Per Week <span class="txhthp-tip" data-tip="Used to calculate annual earnings: Hourly Rate × Hours/Week × 52 weeks.">?</span></label>
+            <div class="txhthp-iw">
+              <span class="txhthp-pfx">#</span>
+              <input type="number" id="txhthp-hoursPerWeek" placeholder="40" min="1" max="168" value="40">
+            </div>
+          </div>
+
+          <!-- Filing Status -->
+          <div class="txhthp-fg">
+            <label>Filing Status</label>
+            <div class="txhthp-tabs" id="txhthp-filingTabs">
+              <button class="txhthp-tab active" data-val="single">Single</button>
+              <button class="txhthp-tab" data-val="mfj">Married (Joint)</button>
+              <button class="txhthp-tab" data-val="mfs">Married (Sep.)</button>
+              <button class="txhthp-tab" data-val="hoh">Head of HH</button>
+            </div>
+          </div>
+
+          <!-- State -->
+          <div class="txhthp-fg">
+            <label>State <span class="txhthp-tip" data-tip="Real 2024 state tax brackets are applied — not flat-rate estimates. Includes state standard deductions where applicable.">?</span></label>
+            <div class="txhthp-iw">
+              <select id="txhthp-stateSelect">
+                <option value="none" selected>— No State Tax / Select —</option>
+                <option value="AL">Alabama</option>
+                <option value="AK">Alaska (No Income Tax)</option>
+                <option value="AZ">Arizona</option>
+                <option value="AR">Arkansas</option>
+                <option value="CA">California</option>
+                <option value="CO">Colorado</option>
+                <option value="CT">Connecticut</option>
+                <option value="DE">Delaware</option>
+                <option value="FL">Florida (No Income Tax)</option>
+                <option value="GA">Georgia</option>
+                <option value="HI">Hawaii</option>
+                <option value="ID">Idaho</option>
+                <option value="IL">Illinois</option>
+                <option value="IN">Indiana</option>
+                <option value="IA">Iowa</option>
+                <option value="KS">Kansas</option>
+                <option value="KY">Kentucky</option>
+                <option value="LA">Louisiana</option>
+                <option value="ME">Maine</option>
+                <option value="MD">Maryland</option>
+                <option value="MA">Massachusetts</option>
+                <option value="MI">Michigan</option>
+                <option value="MN">Minnesota</option>
+                <option value="MS">Mississippi</option>
+                <option value="MO">Missouri</option>
+                <option value="MT">Montana</option>
+                <option value="NE">Nebraska</option>
+                <option value="NV">Nevada (No Income Tax)</option>
+                <option value="NH">New Hampshire (No Income Tax)</option>
+                <option value="NJ">New Jersey</option>
+                <option value="NM">New Mexico</option>
+                <option value="NY">New York</option>
+                <option value="NC">North Carolina</option>
+                <option value="ND">North Dakota</option>
+                <option value="OH">Ohio</option>
+                <option value="OK">Oklahoma</option>
+                <option value="OR">Oregon</option>
+                <option value="PA">Pennsylvania</option>
+                <option value="RI">Rhode Island</option>
+                <option value="SC">South Carolina</option>
+                <option value="SD">South Dakota (No Income Tax)</option>
+                <option value="TN">Tennessee (No Income Tax)</option>
+                <option value="TX">Texas (No Income Tax)</option>
+                <option value="UT">Utah</option>
+                <option value="VT">Vermont</option>
+                <option value="VA">Virginia</option>
+                <option value="WA">Washington (No Income Tax)</option>
+                <option value="WV">West Virginia</option>
+                <option value="WI">Wisconsin</option>
+                <option value="WY">Wyoming (No Income Tax)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ADVANCED TOGGLE -->
+          <button class="txhthp-toggle" id="txhthp-advToggle">
+            <span class="txhthp-arrow">⌄</span> Pre-Tax Deductions, 401(k), Health Insurance &amp; More
+          </button>
+
+          <div class="txhthp-adv" id="txhthp-advSection">
+
+            <div class="txhthp-sec-lbl">Pre-Tax Retirement</div>
+
+            <div class="txhthp-fg">
+              <label>401(k) / 403(b) Contribution (per period) <span class="txhthp-tip" data-tip="Reduces federal income tax but NOT Social Security or Medicare. 2024 limit: $23,000/yr ($30,500 if age 50+). Enter your per-pay-period contribution.">?</span></label>
+              <div class="txhthp-iw">
+                <span class="txhthp-pfx">$</span>
+                <input type="number" id="txhthp-k401" placeholder="0" min="0">
+              </div>
+            </div>
+
+            <div class="txhthp-sec-lbl">Section 125 — Pre-Tax Benefits <span style="font-size:10px;opacity:0.6;text-transform:none;letter-spacing:0">(reduce FICA too)</span></div>
+
+            <div class="txhthp-row2">
+              <div class="txhthp-fg">
+                <label>Health/Dental/Vision Premium <span class="txhthp-tip" data-tip="Employer-sponsored health insurance premiums paid pre-tax (Section 125). Reduces federal income tax AND Social Security/Medicare taxes.">?</span></label>
+                <div class="txhthp-iw">
+                  <span class="txhthp-pfx">$</span>
+                  <input type="number" id="txhthp-health" placeholder="0" min="0">
+                </div>
+              </div>
+              <div class="txhthp-fg">
+                <label>HSA Contribution <span class="txhthp-tip" data-tip="Health Savings Account. 2024 limits: $4,150 (self-only) / $8,300 (family). Reduces federal income tax AND FICA when contributed through payroll.">?</span></label>
+                <div class="txhthp-iw">
+                  <span class="txhthp-pfx">$</span>
+                  <input type="number" id="txhthp-hsa" placeholder="0" min="0">
+                </div>
+              </div>
+            </div>
+
+            <div class="txhthp-row2">
+              <div class="txhthp-fg">
+                <label>FSA Contribution <span class="txhthp-tip" data-tip="Flexible Spending Account. 2024 limit: $3,200/yr. Reduces both federal income tax and FICA.">?</span></label>
+                <div class="txhthp-iw">
+                  <span class="txhthp-pfx">$</span>
+                  <input type="number" id="txhthp-fsa" placeholder="0" min="0">
+                </div>
+              </div>
+              <div class="txhthp-fg">
+                <label>Other Pre-Tax Deductions <span class="txhthp-tip" data-tip="Any other employer-sponsored pre-tax deductions (commuter benefits, dependent care FSA, etc.).">?</span></label>
+                <div class="txhthp-iw">
+                  <span class="txhthp-pfx">$</span>
+                  <input type="number" id="txhthp-otherPre" placeholder="0" min="0">
+                </div>
+              </div>
+            </div>
+
+            <div class="txhthp-sec-lbl">Post-Tax &amp; Other</div>
+
+            <div class="txhthp-row2">
+              <div class="txhthp-fg">
+                <label>Post-Tax Deductions <span class="txhthp-tip" data-tip="Roth 401k, life insurance, union dues, wage garnishments, etc. Come out after taxes.">?</span></label>
+                <div class="txhthp-iw">
+                  <span class="txhthp-pfx">$</span>
+                  <input type="number" id="txhthp-postTax" placeholder="0" min="0">
+                </div>
+              </div>
+              <div class="txhthp-fg">
+                <label>Extra Federal Withholding <span class="txhthp-tip" data-tip="Additional federal income tax withheld per pay period (W-4 Step 4c). Useful if you have side income.">?</span></label>
+                <div class="txhthp-iw">
+                  <span class="txhthp-pfx">$</span>
+                  <input type="number" id="txhthp-extraFed" placeholder="0" min="0">
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /.txhthp-adv -->
+
+          <button class="txhthp-btn" id="txhthp-calcBtn">💰 Calculate My Take Home Pay</button>
+          <button class="txhthp-reset" id="txhthp-resetBtn">Reset all fields</button>
+        </div>
+      </div>
+
+      <!-- ══ RIGHT: RESULTS PANEL ══════════════════════════ -->
+      <div class="txhthp-results">
+
+        <!-- Summary Boxes -->
+        <div class="txhthp-sg">
+          <div class="txhthp-sb s-net">
+            <div class="txhthp-sb-lbl">Take Home Per Paycheck</div>
+            <div class="txhthp-amount orange" id="txhthp-perCheck">—</div>
+            <div class="txhthp-sub" id="txhthp-perCheckSub">Enter pay to calculate</div>
+          </div>
+          <div class="txhthp-sb s-annual">
+            <div class="txhthp-sb-lbl">Annual Take Home</div>
+            <div class="txhthp-amount" id="txhthp-annualNet">—</div>
+            <div class="txhthp-sub" id="txhthp-annualSub">Net of all taxes &amp; deductions</div>
+          </div>
+          <div class="txhthp-sb s-fica">
+            <div class="txhthp-sb-lbl">FICA (SS + Medicare)</div>
+            <div class="txhthp-amount blue" id="txhthp-ficaResult">—</div>
+            <div class="txhthp-sub" id="txhthp-ficaSub">Per paycheck</div>
+          </div>
+          <div class="txhthp-sb s-rate">
+            <div class="txhthp-sb-lbl">Effective Tax Rate</div>
+            <div class="txhthp-amount" id="txhthp-rateResult">—</div>
+            <div class="txhthp-sub" id="txhthp-rateSub">Fed + State + FICA</div>
+          </div>
+        </div>
+
+        <!-- Pay Split Visual Bar -->
+        <div class="txhthp-split-wrap" id="txhthp-splitCard" style="display:none">
+          <div class="txhthp-split-title">Where Your Gross Pay Goes</div>
+          <div class="txhthp-bar" id="txhthp-splitBar">
+            <div class="txhthp-bseg" id="txhthp-seg-net"   style="background:#f97316">Take Home</div>
+            <div class="txhthp-bseg" id="txhthp-seg-fed"   style="background:#1a56db">Fed Tax</div>
+            <div class="txhthp-bseg" id="txhthp-seg-state" style="background:#0ea5e9">State</div>
+            <div class="txhthp-bseg" id="txhthp-seg-fica"  style="background:#10b981">FICA</div>
+            <div class="txhthp-bseg" id="txhthp-seg-ded"   style="background:#8b5cf6">Deductions</div>
+          </div>
+          <div class="txhthp-legend">
+            <div class="txhthp-legend-item"><div class="txhthp-legend-dot" style="background:#f97316"></div> Take Home</div>
+            <div class="txhthp-legend-item"><div class="txhthp-legend-dot" style="background:#1a56db"></div> Federal Income Tax</div>
+            <div class="txhthp-legend-item"><div class="txhthp-legend-dot" style="background:#0ea5e9"></div> State Income Tax</div>
+            <div class="txhthp-legend-item"><div class="txhthp-legend-dot" style="background:#10b981"></div> FICA (SS + Medicare)</div>
+            <div class="txhthp-legend-item" id="txhthp-ded-legend" style="display:none"><div class="txhthp-legend-dot" style="background:#8b5cf6"></div> Pre/Post-Tax Deductions</div>
+          </div>
+        </div>
+
+        <!-- Full Breakdown -->
+        <div class="txhthp-card txhthp-bk-card">
+          <div class="txhthp-bk-title">
+            Full Paycheck Breakdown
+            <span id="txhthp-freqLabel">· Bi-Weekly</span>
+            <span id="txhthp-yearLabel">· 2024 Tax Year</span>
+          </div>
+
+          <div id="txhthp-emptyState" class="txhthp-empty">
+            <div class="txhthp-empty-icon">💵</div>
+            <p>Enter your gross pay on the left and click Calculate to see your full paycheck breakdown here.</p>
+          </div>
+
+          <div id="txhthp-breakdownContent" style="display:none">
+
+            <!-- Column headers -->
+            <div class="txhthp-col-hdr">
+              <span>Item</span>
+              <span id="txhthp-hdr-period">Per Paycheck</span>
+              <span>Annual</span>
+            </div>
+
+            <!-- GROSS -->
+            <div class="txhthp-brow total">
+              <span class="txhthp-bl">Gross Pay</span>
+              <span class="txhthp-bv blue" id="txhthp-b_grossPer">$0</span>
+              <span class="txhthp-bv blue" id="txhthp-b_grossAnn">$0</span>
+            </div>
+            <div class="txhthp-div"></div>
+
+            <!-- PRE-TAX DEDUCTIONS -->
+            <div class="txhthp-brow" id="txhthp-row_401k" style="display:none">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> 401(k)/403(b) Contribution</span>
+              <span class="txhthp-bv green" id="txhthp-b_401kPer">$0</span>
+              <span class="txhthp-bv green" id="txhthp-b_401kAnn">$0</span>
+            </div>
+            <div class="txhthp-brow" id="txhthp-row_health" style="display:none">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> Health/Dental/Vision (pre-tax)</span>
+              <span class="txhthp-bv green" id="txhthp-b_healthPer">$0</span>
+              <span class="txhthp-bv green" id="txhthp-b_healthAnn">$0</span>
+            </div>
+            <div class="txhthp-brow" id="txhthp-row_hsa" style="display:none">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> HSA Contribution (pre-tax)</span>
+              <span class="txhthp-bv green" id="txhthp-b_hsaPer">$0</span>
+              <span class="txhthp-bv green" id="txhthp-b_hsaAnn">$0</span>
+            </div>
+            <div class="txhthp-brow" id="txhthp-row_fsa" style="display:none">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> FSA Contribution (pre-tax)</span>
+              <span class="txhthp-bv green" id="txhthp-b_fsaPer">$0</span>
+              <span class="txhthp-bv green" id="txhthp-b_fsaAnn">$0</span>
+            </div>
+            <div class="txhthp-brow" id="txhthp-row_otherPre" style="display:none">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> Other Pre-Tax Deductions</span>
+              <span class="txhthp-bv green" id="txhthp-b_otherPrePer">$0</span>
+              <span class="txhthp-bv green" id="txhthp-b_otherPreAnn">$0</span>
+            </div>
+            <div class="txhthp-brow total" id="txhthp-row_fedTaxable">
+              <span class="txhthp-bl">Federal Taxable Wages</span>
+              <span class="txhthp-bv" id="txhthp-b_fedTaxPer">$0</span>
+              <span class="txhthp-bv" id="txhthp-b_fedTaxAnn">$0</span>
+            </div>
+            <div class="txhthp-div"></div>
+
+            <!-- TAXES -->
+            <div class="txhthp-brow">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> Federal Income Tax</span>
+              <span class="txhthp-bv red" id="txhthp-b_fedPer">$0</span>
+              <span class="txhthp-bv red" id="txhthp-b_fedAnn">$0</span>
+            </div>
+            <div class="txhthp-brow" id="txhthp-row_state">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> State Income Tax <span id="txhthp-stateCode" class="txhthp-tag note"></span></span>
+              <span class="txhthp-bv red" id="txhthp-b_statePer">$0</span>
+              <span class="txhthp-bv red" id="txhthp-b_stateAnn">$0</span>
+            </div>
+            <div class="txhthp-brow">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> Social Security (6.2%) <span id="txhthp-ssCapped" style="display:none" class="txhthp-tag warn">capped</span></span>
+              <span class="txhthp-bv red" id="txhthp-b_ssPer">$0</span>
+              <span class="txhthp-bv red" id="txhthp-b_ssAnn">$0</span>
+            </div>
+            <div class="txhthp-brow">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> Medicare (1.45%)</span>
+              <span class="txhthp-bv red" id="txhthp-b_mcPer">$0</span>
+              <span class="txhthp-bv red" id="txhthp-b_mcAnn">$0</span>
+            </div>
+            <div class="txhthp-brow" id="txhthp-row_addlMC" style="display:none">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> Additional Medicare (0.9%) <span class="txhthp-tag note">above threshold</span></span>
+              <span class="txhthp-bv purple" id="txhthp-b_addlMCPer">$0</span>
+              <span class="txhthp-bv purple" id="txhthp-b_addlMCAnn">$0</span>
+            </div>
+            <div class="txhthp-brow" id="txhthp-row_extraFed" style="display:none">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> Extra Federal Withholding</span>
+              <span class="txhthp-bv red" id="txhthp-b_extraFedPer">$0</span>
+              <span class="txhthp-bv red" id="txhthp-b_extraFedAnn">$0</span>
+            </div>
+            <div class="txhthp-brow total">
+              <span class="txhthp-bl">Total Taxes</span>
+              <span class="txhthp-bv red" id="txhthp-b_taxTotPer">$0</span>
+              <span class="txhthp-bv red" id="txhthp-b_taxTotAnn">$0</span>
+            </div>
+            <div class="txhthp-div"></div>
+
+            <!-- POST-TAX -->
+            <div class="txhthp-brow" id="txhthp-row_postTax" style="display:none">
+              <span class="txhthp-bl"><span class="txhthp-dot"></span> Post-Tax Deductions</span>
+              <span class="txhthp-bv muted" id="txhthp-b_postPer">$0</span>
+              <span class="txhthp-bv muted" id="txhthp-b_postAnn">$0</span>
+            </div>
+
+            <!-- NET TAKE HOME -->
+            <div class="txhthp-brow net">
+              <span class="txhthp-bl" style="color:#fff;font-weight:700;font-size:13px">💰 Net Take Home Pay</span>
+              <span class="txhthp-bv orange" style="font-size:14px;font-weight:600" id="txhthp-b_netPer">$0</span>
+              <span class="txhthp-bv orange" style="font-size:14px;font-weight:600" id="txhthp-b_netAnn">$0</span>
+            </div>
+
+            <!-- Rate Bar -->
+            <div class="txhthp-rb-wrap">
+              <div class="txhthp-rb-lbl">
+                <span>Total Tax &amp; Deduction Rate</span>
+                <span id="txhthp-rateBarLabel">0%</span>
+              </div>
+              <div class="txhthp-rb">
+                <div class="txhthp-rb-fill" id="txhthp-rateBarFill" style="width:0%"></div>
+              </div>
+            </div>
+
+          </div><!-- /#txhthp-breakdownContent -->
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="txhthp-disclaimer">
+          ⚠️ <strong>Disclaimer:</strong> This calculator provides estimates only. Federal withholding uses annual bracket method — actual payroll withholding may vary by employer's W-4 method (percentage or wage bracket). State taxes use 2024 brackets applied to estimated annual income; some states have additional local taxes not included. FICA caps and Additional Medicare Tax applied at annual basis. Consult your payroll department or a CPA for exact figures. <a href="https://taxlyhub.site" style="color:inherit;text-decoration:underline">TaxlyHub.site</a>
+        </div>
+
+      </div><!-- /.txhthp-results -->
+    </div><!-- /.txhthp-grid -->
+
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════════
+// ALL VARS/FUNCTIONS PREFIXED txhthp_ — zero WP JS conflicts
+// ════════════════════════════════════════════════════════════════════
+
+// ── 2024 FEDERAL BRACKETS + STANDARD DEDUCTIONS ─────────────────────
+const TXHTHP_FILING = {
+  single: { std:14600, brackets:[[11600,0.10],[47150,0.12],[100525,0.22],[191950,0.24],[243725,0.32],[609350,0.35],[Infinity,0.37]] },
+  mfj:    { std:29200, brackets:[[23200,0.10],[94300,0.12],[201050,0.22],[383900,0.24],[487450,0.32],[731200,0.35],[Infinity,0.37]] },
+  mfs:    { std:14600, brackets:[[11600,0.10],[47150,0.12],[100525,0.22],[191950,0.24],[243725,0.32],[365600,0.35],[Infinity,0.37]] },
+  hoh:    { std:21900, brackets:[[16550,0.10],[63100,0.12],[100500,0.22],[191950,0.24],[243700,0.32],[609350,0.35],[Infinity,0.37]] }
+};
+
+// ── SS WAGE BASE 2024 ────────────────────────────────────────────────
+const TXHTHP_SS_BASE = 168600;
+
+// ── PAY PERIOD MULTIPLIERS ───────────────────────────────────────────
+const TXHTHP_PERIODS = {
+  annual:      { n:1,  label:'Annual' },
+  monthly:     { n:12, label:'Monthly' },
+  semimonthly: { n:24, label:'Semi-Monthly' },
+  biweekly:    { n:26, label:'Bi-Weekly' },
+  weekly:      { n:52, label:'Weekly' },
+  hourly:      { n:null, label:'Hourly' }
+};
+
+// ── 2024 STATE TAX DATA (brackets + state standard deductions) ────────
+// ded: {s=single, m=mfj, h=hoh, fs=mfs}
+// bk:  {s:[[cumLimit, rate],...], m:[...]}
+const TXHTHP_STATE = {
+  none:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  AK:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  FL:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  NV:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  NH:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  SD:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  TN:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  TX:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  WA:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  WY:{ ded:{s:0,m:0,h:0,fs:0}, bk:{s:[],m:[]} },
+  AZ:{ ded:{s:14600,m:29200,h:21900,fs:14600}, bk:{s:[[Infinity,0.025]], m:[[Infinity,0.025]]} },
+  CO:{ ded:{s:14600,m:29200,h:21900,fs:14600}, bk:{s:[[Infinity,0.044]], m:[[Infinity,0.044]]} },
+  GA:{ ded:{s:5400,m:10900,h:5400,fs:5400},    bk:{s:[[Infinity,0.0549]],m:[[Infinity,0.0549]]} },
+  ID:{ ded:{s:14600,m:29200,h:21900,fs:14600}, bk:{s:[[Infinity,0.058]], m:[[Infinity,0.058]]} },
+  IL:{ ded:{s:2625,m:5250,h:2625,fs:2625},     bk:{s:[[Infinity,0.0495]],m:[[Infinity,0.0495]]} },
+  IN:{ ded:{s:1000,m:2000,h:1000,fs:1000},     bk:{s:[[Infinity,0.0305]],m:[[Infinity,0.0305]]} },
+  KY:{ ded:{s:3160,m:6320,h:3160,fs:3160},     bk:{s:[[Infinity,0.04]],  m:[[Infinity,0.04]]} },
+  MA:{ ded:{s:4400,m:8800,h:6800,fs:4400},     bk:{s:[[Infinity,0.05]],  m:[[Infinity,0.05]]} },
+  MI:{ ded:{s:5400,m:10800,h:5400,fs:5400},    bk:{s:[[Infinity,0.0425]],m:[[Infinity,0.0425]]} },
+  NC:{ ded:{s:12750,m:25500,h:19125,fs:12750}, bk:{s:[[Infinity,0.0475]],m:[[Infinity,0.0475]]} },
+  PA:{ ded:{s:0,m:0,h:0,fs:0},                bk:{s:[[Infinity,0.0307]],m:[[Infinity,0.0307]]} },
+  UT:{ ded:{s:14600,m:29200,h:21900,fs:14600}, bk:{s:[[Infinity,0.0465]],m:[[Infinity,0.0465]]} },
+  AL:{ ded:{s:3000,m:8500,h:3000,fs:3000},
+    bk:{s:[[500,0.02],[3000,0.04],[Infinity,0.05]],
+        m:[[1000,0.02],[6000,0.04],[Infinity,0.05]]} },
+  AR:{ ded:{s:2270,m:4540,h:2270,fs:2270},
+    bk:{s:[[4999,0],[9999,0.02],[14999,0.03],[24999,0.034],[Infinity,0.044]],
+        m:[[4999,0],[9999,0.02],[14999,0.03],[24999,0.034],[Infinity,0.044]]} },
+  CA:{ ded:{s:5202,m:10404,h:10404,fs:5202},
+    bk:{ s:[[10412,0.01],[24684,0.02],[38959,0.04],[54081,0.06],[68350,0.08],[349137,0.093],[418961,0.103],[698274,0.113],[1000000,0.123],[Infinity,0.133]],
+         m:[[20824,0.01],[49368,0.02],[77918,0.04],[108162,0.06],[136700,0.08],[698274,0.093],[837922,0.103],[1000000,0.113],[1396548,0.123],[Infinity,0.133]] } },
+  CT:{ ded:{s:0,m:0,h:0,fs:0},
+    bk:{s:[[10000,0.03],[50000,0.05],[100000,0.055],[200000,0.06],[250000,0.065],[500000,0.069],[Infinity,0.0699]],
+        m:[[20000,0.03],[100000,0.05],[200000,0.055],[400000,0.06],[500000,0.065],[1000000,0.069],[Infinity,0.0699]]} },
+  DE:{ ded:{s:3250,m:6500,h:3250,fs:3250},
+    bk:{s:[[2000,0],[5000,0.022],[10000,0.039],[20000,0.048],[25000,0.052],[60000,0.055],[Infinity,0.066]],
+        m:[[2000,0],[5000,0.022],[10000,0.039],[20000,0.048],[25000,0.052],[60000,0.055],[Infinity,0.066]]} },
+  HI:{ ded:{s:2200,m:4400,h:3212,fs:2200},
+    bk:{ s:[[2400,0.014],[4800,0.032],[9600,0.055],[14400,0.064],[19200,0.068],[24000,0.072],[36000,0.076],[48000,0.079],[150000,0.0825],[175000,0.09],[200000,0.10],[Infinity,0.11]],
+         m:[[4800,0.014],[9600,0.032],[19200,0.055],[28800,0.064],[38400,0.068],[48000,0.072],[72000,0.076],[96000,0.079],[300000,0.0825],[350000,0.09],[400000,0.10],[Infinity,0.11]] } },
+  IA:{ ded:{s:14600,m:29200,h:21900,fs:14600},
+    bk:{s:[[6000,0.044],[30000,0.048],[75000,0.057],[Infinity,0.06]],
+        m:[[6000,0.044],[30000,0.048],[75000,0.057],[Infinity,0.06]]} },
+  KS:{ ded:{s:3500,m:8000,h:3500,fs:3500},
+    bk:{s:[[15000,0.031],[30000,0.0525],[Infinity,0.057]],
+        m:[[30000,0.031],[60000,0.0525],[Infinity,0.057]]} },
+  LA:{ ded:{s:4500,m:9000,h:4500,fs:4500},
+    bk:{s:[[12500,0.0185],[50000,0.035],[Infinity,0.0425]],
+        m:[[25000,0.0185],[100000,0.035],[Infinity,0.0425]]} },
+  ME:{ ded:{s:14600,m:29200,h:21900,fs:14600},
+    bk:{s:[[26050,0.058],[61600,0.0675],[Infinity,0.0715]],
+        m:[[52100,0.058],[123250,0.0675],[Infinity,0.0715]]} },
+  MD:{ ded:{s:2400,m:4850,h:2400,fs:2400},
+    bk:{s:[[1000,0.02],[2000,0.03],[3000,0.04],[100000,0.0475],[125000,0.05],[150000,0.0525],[250000,0.055],[Infinity,0.0575]],
+        m:[[1000,0.02],[2000,0.03],[3000,0.04],[150000,0.0475],[175000,0.05],[225000,0.0525],[300000,0.055],[Infinity,0.0575]]} },
+  MN:{ ded:{s:14575,m:28745,h:21862,fs:14575},
+    bk:{s:[[31690,0.0535],[104090,0.068],[193240,0.0785],[Infinity,0.0985]],
+        m:[[46330,0.0535],[183340,0.068],[304970,0.0785],[Infinity,0.0985]]} },
+  MS:{ ded:{s:2300,m:4600,h:2300,fs:2300},
+    bk:{s:[[10000,0],[Infinity,0.05]], m:[[10000,0],[Infinity,0.05]]} },
+  MO:{ ded:{s:14600,m:29200,h:21900,fs:14600},
+    bk:{s:[[1207,0],[2414,0.015],[3621,0.02],[4828,0.025],[6035,0.03],[7243,0.035],[8450,0.04],[9658,0.045],[Infinity,0.0495]],
+        m:[[1207,0],[2414,0.015],[3621,0.02],[4828,0.025],[6035,0.03],[7243,0.035],[8450,0.04],[9658,0.045],[Infinity,0.0495]]} },
+  MT:{ ded:{s:14600,m:29200,h:21900,fs:14600},
+    bk:{s:[[3600,0.01],[6300,0.02],[9700,0.03],[13000,0.04],[16800,0.05],[21600,0.06],[Infinity,0.0675]],
+        m:[[7200,0.01],[12600,0.02],[19400,0.03],[26000,0.04],[33600,0.05],[43200,0.06],[Infinity,0.0675]]} },
+  NE:{ ded:{s:7900,m:15800,h:7900,fs:7900},
+    bk:{s:[[3700,0.0246],[22170,0.0351],[35730,0.0501],[Infinity,0.0664]],
+        m:[[7390,0.0246],[44350,0.0351],[71460,0.0501],[Infinity,0.0664]]} },
+  NJ:{ ded:{s:1000,m:2000,h:1000,fs:1000},
+    bk:{s:[[20000,0.014],[35000,0.0175],[40000,0.035],[75000,0.05525],[500000,0.0637],[1000000,0.0897],[Infinity,0.1075]],
+        m:[[20000,0.014],[50000,0.0175],[70000,0.0245],[80000,0.035],[150000,0.05525],[500000,0.0637],[1000000,0.0897],[Infinity,0.1075]]} },
+  NM:{ ded:{s:14600,m:29200,h:21900,fs:14600},
+    bk:{s:[[5500,0.017],[11000,0.032],[16000,0.047],[210000,0.049],[Infinity,0.059]],
+        m:[[8000,0.017],[16000,0.032],[24000,0.047],[315000,0.049],[Infinity,0.059]]} },
+  NY:{ ded:{s:8000,m:16050,h:11200,fs:8000},
+    bk:{s:[[17150,0.04],[23600,0.045],[27900,0.0525],[161550,0.0585],[323200,0.0625],[2155350,0.0685],[5000000,0.0965],[25000000,0.103],[Infinity,0.109]],
+        m:[[27900,0.04],[43000,0.045],[161550,0.0525],[323200,0.0585],[2155350,0.0625],[5000000,0.0685],[25000000,0.0965],[Infinity,0.109]]} },
+  ND:{ ded:{s:14600,m:29200,h:21900,fs:14600},
+    bk:{s:[[44725,0.011],[225975,0.0204],[Infinity,0.029]],
+        m:[[74750,0.011],[275925,0.0204],[Infinity,0.029]]} },
+  OH:{ ded:{s:2500,m:5000,h:2500,fs:2500},
+    bk:{s:[[26050,0],[100000,0.0275],[Infinity,0.0399]],
+        m:[[26050,0],[100000,0.0275],[Infinity,0.0399]]} },
+  OK:{ ded:{s:6350,m:12700,h:6350,fs:6350},
+    bk:{s:[[1000,0.0025],[2500,0.0075],[3750,0.0175],[4900,0.0275],[7200,0.0375],[Infinity,0.0475]],
+        m:[[2000,0.0025],[5000,0.0075],[7500,0.0175],[9800,0.0275],[12200,0.0375],[Infinity,0.0475]]} },
+  OR:{ ded:{s:2420,m:4840,h:2420,fs:2420},
+    bk:{s:[[4050,0.0475],[10200,0.0675],[125000,0.0875],[Infinity,0.099]],
+        m:[[8100,0.0475],[20400,0.0675],[250000,0.0875],[Infinity,0.099]]} },
+  RI:{ ded:{s:9850,m:19700,h:9850,fs:9850},
+    bk:{s:[[77450,0.0375],[176050,0.0475],[Infinity,0.0599]],
+        m:[[77450,0.0375],[176050,0.0475],[Infinity,0.0599]]} },
+  SC:{ ded:{s:14600,m:29200,h:21900,fs:14600},
+    bk:{s:[[3200,0],[16040,0.03],[Infinity,0.064]],
+        m:[[3200,0],[16040,0.03],[Infinity,0.064]]} },
+  VT:{ ded:{s:7000,m:14350,h:7000,fs:7000},
+    bk:{s:[[45400,0.0335],[110050,0.066],[229550,0.076],[Infinity,0.0875]],
+        m:[[75850,0.0335],[183400,0.066],[236350,0.076],[Infinity,0.0875]]} },
+  VA:{ ded:{s:4500,m:9000,h:4500,fs:4500},
+    bk:{s:[[3000,0.02],[5000,0.03],[17000,0.05],[Infinity,0.0575]],
+        m:[[3000,0.02],[5000,0.03],[17000,0.05],[Infinity,0.0575]]} },
+  WI:{ ded:{s:11920,m:23830,h:17875,fs:11920},
+    bk:{s:[[13810,0.035],[27630,0.044],[304170,0.053],[Infinity,0.0765]],
+        m:[[18420,0.035],[36840,0.044],[405550,0.053],[Infinity,0.0765]]} },
+  WV:{ ded:{s:2000,m:4000,h:2000,fs:2000},
+    bk:{s:[[10000,0.023],[25000,0.04],[40000,0.045],[60000,0.06],[Infinity,0.065]],
+        m:[[10000,0.023],[25000,0.04],[40000,0.045],[60000,0.06],[Infinity,0.065]]} },
+};
+
+let txhthpFiling = 'single';
+
+// ── HELPERS ─────────────────────────────────────────────────────────
+function txhthpFmt(n) {
+  const abs = Math.abs(n);
+  const s = '$' + abs.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  return n < 0 ? '−' + s : s;
+}
+function txhthpFmt0(n) {
+  return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits:0, maximumFractionDigits:0 });
+}
+
+// ── PROGRESSIVE BRACKET ENGINE ──────────────────────────────────────
+function txhthpBrackets(income, brackets) {
+  if (!brackets || !brackets.length || income <= 0) return 0;
+  let tax = 0, prev = 0, rem = income;
+  for (const [limit, rate] of brackets) {
+    if (rem <= 0) break;
+    const width = (limit === Infinity) ? rem : (limit - prev);
+    const chunk = Math.min(rem, width);
+    if (chunk > 0) tax += chunk * rate;
+    rem -= chunk;
+    prev = (limit === Infinity) ? prev : limit;
+  }
+  return tax;
+}
+
+// ── FEDERAL INCOME TAX ───────────────────────────────────────────────
+function txhthpFedTax(taxable, status) {
+  return txhthpBrackets(taxable, TXHTHP_FILING[status].brackets);
+}
+
+// ── STATE TAX ────────────────────────────────────────────────────────
+function txhthpStateTax(stateCode, annualAGI, filing) {
+  const sd = TXHTHP_STATE[stateCode];
+  if (!sd) return 0;
+  const dedKey = { single:'s', mfj:'m', mfs:'fs', hoh:'h' }[filing] || 's';
+  const dedAmt = (sd.ded[dedKey] !== undefined) ? sd.ded[dedKey] : (sd.ded['s'] || 0);
+  const stateIncome = Math.max(annualAGI - dedAmt, 0);
+  const bkKey = (filing === 'mfj') ? 'm' : 's';
+  const brackets = sd.bk[bkKey] || sd.bk['s'] || [];
+  return txhthpBrackets(stateIncome, brackets);
+}
+
+// ── SET/SHOW ─────────────────────────────────────────────────────────
+function txhthpShow(id, show) {
+  document.getElementById(id).style.display = show ? 'grid' : 'none';
+}
+function txhthpSet(id, val) {
+  document.getElementById(id).textContent = val;
+}
+function txhthpSetCls(id, val, cls) {
+  const el = document.getElementById(id);
+  el.textContent = val;
+  el.className = 'txhthp-bv ' + cls;
+}
+
+// ════════════════════════════════════════════════════════════════════
+// MAIN CALCULATE FUNCTION
+// ════════════════════════════════════════════════════════════════════
+function txhthpCalculate() {
+  const gv  = id => parseFloat(document.getElementById(id).value) || 0;
+  const gvS = id => document.getElementById(id).value;
+
+  const grossInput = gv('txhthp-grossPay');
+  const freqKey    = gvS('txhthp-payFreq');
+  const hoursWk    = gv('txhthp-hoursPerWeek') || 40;
+  const stateCode  = gvS('txhthp-stateSelect');
+
+  // Per-period pre-tax deductions (entered as per-period amounts)
+  const k401PerPd     = gv('txhthp-k401');
+  const healthPerPd   = gv('txhthp-health');
+  const hsaPerPd      = gv('txhthp-hsa');
+  const fsaPerPd      = gv('txhthp-fsa');
+  const otherPrePerPd = gv('txhthp-otherPre');
+  const postTaxPerPd  = gv('txhthp-postTax');
+  const extraFedPerPd = gv('txhthp-extraFed');
+
+  if (grossInput <= 0) {
+    alert('Please enter a gross pay amount greater than $0.');
+    return;
+  }
+
+  // ── 1. ANNUAL GROSS ─────────────────────────────────────────────
+  const pf = TXHTHP_PERIODS[freqKey];
+  let payPeriods, annualGross;
+  if (freqKey === 'hourly') {
+    payPeriods  = 52;   // weekly for display purposes (hourly → weekly)
+    annualGross = grossInput * hoursWk * 52;
+  } else {
+    payPeriods  = pf.n;
+    annualGross = grossInput * payPeriods;
+  }
+  const perPeriodGross = annualGross / payPeriods;
+
+  // ── 2. ANNUAL PRE-TAX DEDUCTIONS ────────────────────────────────
+  // 401k: reduces federal income tax BUT NOT FICA (SS/Medicare)
+  const annual401k     = k401PerPd     * payPeriods;
+  // Section 125: reduces BOTH federal income tax AND FICA
+  const annualHealth   = healthPerPd   * payPeriods;
+  const annualHSA      = hsaPerPd      * payPeriods;
+  const annualFSA      = fsaPerPd      * payPeriods;
+  const annualOtherPre = otherPrePerPd * payPeriods;
+
+  const annualSection125 = annualHealth + annualHSA + annualFSA; // reduce FICA
+  const annualAllPreTax  = annual401k + annualSection125 + annualOtherPre;
+  const annualPostTax    = postTaxPerPd * payPeriods;
+  const annualExtraFed   = extraFedPerPd * payPeriods;
+
+  // ── 3. FICA BASE (gross minus Section 125 — 401k does NOT reduce FICA) ──
+  const ficaBase = Math.max(annualGross - annualSection125, 0);
+
+  // ── 4. FEDERAL INCOME TAX BASE ──────────────────────────────────
+  // Federal taxable wages = gross - ALL pre-tax deductions (including 401k)
+  const fedTaxableWages = Math.max(annualGross - annualAllPreTax, 0);
+  // Taxable income after standard deduction
+  const stdDed   = TXHTHP_FILING[txhthpFiling].std;
+  const taxable  = Math.max(fedTaxableWages - stdDed, 0);
+
+  // ── 5. FEDERAL INCOME TAX ────────────────────────────────────────
+  const annualFedTax = txhthpFedTax(taxable, txhthpFiling) + annualExtraFed;
+
+  // ── 6. SOCIAL SECURITY (6.2% employee share, capped at $168,600) ──
+  // SS applies to ficaBase (gross - section 125), capped at SS_BASE
+  const ssTaxableBase = Math.min(ficaBase, TXHTHP_SS_BASE);
+  const annualSSTax   = ssTaxableBase * 0.062;
+  const ssCapped      = ficaBase > TXHTHP_SS_BASE;
+
+  // ── 7. MEDICARE (1.45% employee share — no cap) ──────────────────
+  const annualMedicare = ficaBase * 0.0145;
+
+  // ── 8. ADDITIONAL MEDICARE TAX (0.9% above threshold) ────────────
+  // Applied to W-2 wages above $200K (single) / $250K (MFJ) — employee pays
+  const amtThreshold   = (txhthpFiling === 'mfj') ? 250000 : 200000;
+  const annualAddlMC   = Math.max(annualGross - amtThreshold, 0) * 0.009;
+
+  // ── 9. STATE INCOME TAX ─────────────────────────────────────────
+  // State AGI ≈ federal taxable wages (all pre-tax deductions already removed)
+  const annualStateTax = txhthpStateTax(stateCode, fedTaxableWages, txhthpFiling);
+
+  // ── 10. TOTAL TAXES ──────────────────────────────────────────────
+  const annualTotalTax = annualFedTax + annualSSTax + annualMedicare + annualAddlMC + annualStateTax;
+
+  // ── 11. NET TAKE HOME ────────────────────────────────────────────
+  const annualTakeHome = annualGross - annualAllPreTax - annualTotalTax - annualPostTax;
+  const perPeriodTakeHome = annualTakeHome / payPeriods;
+
+  // ── 12. EFFECTIVE RATES ──────────────────────────────────────────
+  const totalDeductedFromGross = annualAllPreTax + annualTotalTax + annualPostTax;
+  const totalRate = annualGross > 0 ? totalDeductedFromGross / annualGross : 0;
+  const effectiveFedRate  = annualGross > 0 ? annualFedTax  / annualGross : 0;
+  const effectiveStateRate = annualGross > 0 ? annualStateTax / annualGross : 0;
+  const ficaRate  = annualGross > 0 ? (annualSSTax + annualMedicare + annualAddlMC) / annualGross : 0;
+
+  // Per-period helpers
+  const pp = (ann) => ann / payPeriods;
+
+  // ══ UPDATE UI ════════════════════════════════════════════════════
+
+  document.getElementById('txhthp-emptyState').style.display      = 'none';
+  document.getElementById('txhthp-breakdownContent').style.display = 'block';
+  document.getElementById('txhthp-splitCard').style.display        = 'block';
+
+  // Period label
+  const freqLbl = (freqKey === 'hourly') ? 'Weekly (Hourly)' : pf.label;
+  txhthpSet('txhthp-freqLabel', '· ' + freqLbl);
+  txhthpSet('txhthp-hdr-period', 'Per ' + (freqKey === 'annual' ? 'Year' : freqLbl.split(' ')[0]));
+
+  // ── Summary boxes ──
+  const netEl = document.getElementById('txhthp-perCheck');
+  netEl.textContent = txhthpFmt(perPeriodTakeHome);
+  netEl.className   = 'txhthp-amount ' + (perPeriodTakeHome >= 0 ? 'orange' : 'red');
+
+  document.getElementById('txhthp-perCheckSub').textContent =
+    freqKey === 'annual' ? 'Annual take home' : 'Per ' + freqLbl.split(' ')[0].toLowerCase() + ' paycheck';
+
+  document.getElementById('txhthp-annualNet').textContent  = txhthpFmt0(annualTakeHome);
+  document.getElementById('txhthp-annualSub').textContent  = `$${Math.round(annualTakeHome/12).toLocaleString()}/mo equivalent`;
+
+  document.getElementById('txhthp-ficaResult').textContent = txhthpFmt(pp(annualSSTax + annualMedicare + annualAddlMC));
+  document.getElementById('txhthp-ficaSub').textContent    = `${(ficaRate*100).toFixed(2)}% of gross`;
+
+  const rateEl = document.getElementById('txhthp-rateResult');
+  rateEl.textContent = (totalRate * 100).toFixed(1) + '%';
+  rateEl.className   = 'txhthp-amount';
+  document.getElementById('txhthp-rateSub').textContent = `Effective: Fed ${(effectiveFedRate*100).toFixed(1)}% + State ${(effectiveStateRate*100).toFixed(1)}%`;
+
+  // ── Breakdown rows ──
+
+  // Gross
+  txhthpSet('txhthp-b_grossPer', txhthpFmt(perPeriodGross));
+  txhthpSet('txhthp-b_grossAnn', txhthpFmt0(annualGross));
+
+  // Pre-tax deductions — show/hide rows
+  const showRow = (rowId, perAmt, annAmt, perElId, annElId) => {
+    const vis = annAmt > 0;
+    document.getElementById(rowId).style.display = vis ? 'grid' : 'none';
+    if (vis) {
+      txhthpSet(perElId, '−' + txhthpFmt(perAmt));
+      txhthpSet(annElId, '−' + txhthpFmt0(annAmt));
+    }
+  };
+  showRow('txhthp-row_401k',     pp(annual401k),     annual401k,     'txhthp-b_401kPer',     'txhthp-b_401kAnn');
+  showRow('txhthp-row_health',   pp(annualHealth),   annualHealth,   'txhthp-b_healthPer',   'txhthp-b_healthAnn');
+  showRow('txhthp-row_hsa',      pp(annualHSA),      annualHSA,      'txhthp-b_hsaPer',      'txhthp-b_hsaAnn');
+  showRow('txhthp-row_fsa',      pp(annualFSA),      annualFSA,      'txhthp-b_fsaPer',      'txhthp-b_fsaAnn');
+  showRow('txhthp-row_otherPre', pp(annualOtherPre), annualOtherPre, 'txhthp-b_otherPrePer', 'txhthp-b_otherPreAnn');
+
+  // Fed taxable wages
+  txhthpSet('txhthp-b_fedTaxPer', txhthpFmt(pp(fedTaxableWages)));
+  txhthpSet('txhthp-b_fedTaxAnn', txhthpFmt0(fedTaxableWages));
+
+  // Taxes
+  txhthpSet('txhthp-b_fedPer', txhthpFmt(pp(annualFedTax)));
+  txhthpSet('txhthp-b_fedAnn', txhthpFmt0(annualFedTax));
+
+  // State
+  if (stateCode !== 'none') {
+    document.getElementById('txhthp-row_state').style.display = 'grid';
+    txhthpSet('txhthp-b_statePer',  txhthpFmt(pp(annualStateTax)));
+    txhthpSet('txhthp-b_stateAnn',  txhthpFmt0(annualStateTax));
+    txhthpSet('txhthp-stateCode', stateCode);
+  } else {
+    document.getElementById('txhthp-row_state').style.display = 'none';
+    txhthpSet('txhthp-stateCode', '');
+  }
+
+  // SS
+  txhthpSet('txhthp-b_ssPer', txhthpFmt(pp(annualSSTax)));
+  txhthpSet('txhthp-b_ssAnn', txhthpFmt0(annualSSTax));
+  document.getElementById('txhthp-ssCapped').style.display = ssCapped ? 'inline' : 'none';
+
+  // Medicare
+  txhthpSet('txhthp-b_mcPer', txhthpFmt(pp(annualMedicare)));
+  txhthpSet('txhthp-b_mcAnn', txhthpFmt0(annualMedicare));
+
+  // Additional Medicare
+  document.getElementById('txhthp-row_addlMC').style.display = annualAddlMC > 0 ? 'grid' : 'none';
+  if (annualAddlMC > 0) {
+    txhthpSet('txhthp-b_addlMCPer', txhthpFmt(pp(annualAddlMC)));
+    txhthpSet('txhthp-b_addlMCAnn', txhthpFmt0(annualAddlMC));
+  }
+
+  // Extra Fed
+  document.getElementById('txhthp-row_extraFed').style.display = annualExtraFed > 0 ? 'grid' : 'none';
+  if (annualExtraFed > 0) {
+    txhthpSet('txhthp-b_extraFedPer', txhthpFmt(pp(annualExtraFed)));
+    txhthpSet('txhthp-b_extraFedAnn', txhthpFmt0(annualExtraFed));
+  }
+
+  // Total taxes
+  txhthpSet('txhthp-b_taxTotPer', txhthpFmt(pp(annualTotalTax)));
+  txhthpSet('txhthp-b_taxTotAnn', txhthpFmt0(annualTotalTax));
+
+  // Post-tax
+  document.getElementById('txhthp-row_postTax').style.display = annualPostTax > 0 ? 'grid' : 'none';
+  if (annualPostTax > 0) {
+    txhthpSet('txhthp-b_postPer', '−' + txhthpFmt(pp(annualPostTax)));
+    txhthpSet('txhthp-b_postAnn', '−' + txhthpFmt0(annualPostTax));
+  }
+
+  // Net take home
+  txhthpSet('txhthp-b_netPer', txhthpFmt(perPeriodTakeHome));
+  txhthpSet('txhthp-b_netAnn', txhthpFmt0(annualTakeHome));
+
+  // Rate bar
+  const pct = Math.min(totalRate * 100, 65);
+  document.getElementById('txhthp-rateBarFill').style.width  = pct + '%';
+  document.getElementById('txhthp-rateBarLabel').textContent = (totalRate * 100).toFixed(1) + '%';
+
+  // ── Pay Split Visual Bar ──
+  const safeGross = annualGross || 1;
+  const netPct    = Math.max(annualTakeHome / safeGross * 100, 0);
+  const fedPct    = annualFedTax    / safeGross * 100;
+  const statePct  = annualStateTax  / safeGross * 100;
+  const ficaPct   = (annualSSTax + annualMedicare + annualAddlMC) / safeGross * 100;
+  const dedPct    = (annualAllPreTax + annualPostTax) / safeGross * 100;
+
+  document.getElementById('txhthp-seg-net').style.width   = netPct   + '%';
+  document.getElementById('txhthp-seg-fed').style.width   = fedPct   + '%';
+  document.getElementById('txhthp-seg-state').style.width = statePct + '%';
+  document.getElementById('txhthp-seg-fica').style.width  = ficaPct  + '%';
+  document.getElementById('txhthp-seg-ded').style.width   = dedPct   + '%';
+
+  document.getElementById('txhthp-seg-net').textContent   = netPct   > 10 ? Math.round(netPct)   + '% Take Home' : '';
+  document.getElementById('txhthp-seg-fed').textContent   = fedPct   > 6  ? Math.round(fedPct)   + '% Fed' : '';
+  document.getElementById('txhthp-seg-state').textContent = statePct > 4  ? Math.round(statePct) + '% State' : '';
+  document.getElementById('txhthp-seg-fica').textContent  = ficaPct  > 4  ? Math.round(ficaPct)  + '% FICA' : '';
+  document.getElementById('txhthp-seg-ded').textContent   = dedPct   > 4  ? Math.round(dedPct)   + '% Ded' : '';
+
+  document.getElementById('txhthp-ded-legend').style.display = (annualAllPreTax + annualPostTax) > 0 ? 'flex' : 'none';
+}
+
+// ── RESET ────────────────────────────────────────────────────────────
+function txhthpReset() {
+  document.querySelectorAll('#txhthp-calc input[type="number"]').forEach(el => el.value = '');
+  document.getElementById('txhthp-hoursPerWeek').value = '40';
+  document.getElementById('txhthp-stateSelect').value  = 'none';
+  document.getElementById('txhthp-payFreq').value       = 'biweekly';
+  document.querySelectorAll('#txhthp-calc .txhthp-tab').forEach(b => b.classList.remove('active'));
+  document.querySelector('#txhthp-calc .txhthp-tab[data-val="single"]').classList.add('active');
+  txhthpFiling = 'single';
+  document.getElementById('txhthp-hoursRow').classList.remove('show');
+  document.getElementById('txhthp-emptyState').style.display       = 'block';
+  document.getElementById('txhthp-breakdownContent').style.display  = 'none';
+  document.getElementById('txhthp-splitCard').style.display         = 'none';
+  ['txhthp-perCheck','txhthp-annualNet','txhthp-ficaResult','txhthp-rateResult']
+    .forEach(id => { document.getElementById(id).textContent = '—'; });
+  document.getElementById('txhthp-perCheckSub').textContent = 'Enter pay to calculate';
+  document.getElementById('txhthp-annualSub').textContent   = 'Net of all taxes & deductions';
+  document.getElementById('txhthp-ficaSub').textContent     = 'Per paycheck';
+  document.getElementById('txhthp-rateSub').textContent     = 'Fed + State + FICA';
+  document.getElementById('txhthp-rateBarFill').style.width = '0%';
+  document.getElementById('txhthp-rateBarLabel').textContent = '0%';
+}
+
+// ── EVENT LISTENERS ──────────────────────────────────────────────────
+(function txhthpInit() {
+  // Filing tabs
+  document.querySelectorAll('#txhthp-filingTabs .txhthp-tab').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('#txhthp-filingTabs .txhthp-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      txhthpFiling = btn.dataset.val;
+    });
+  });
+
+  // Advanced toggle
+  document.getElementById('txhthp-advToggle').addEventListener('click', function() {
+    document.getElementById('txhthp-advSection').classList.toggle('open');
+    document.getElementById('txhthp-advToggle').classList.toggle('open');
+  });
+
+  // Show/hide hours row based on pay frequency
+  document.getElementById('txhthp-payFreq').addEventListener('change', function() {
+    document.getElementById('txhthp-hoursRow').classList.toggle('show', this.value === 'hourly');
+  });
+
+  // Buttons
+  document.getElementById('txhthp-calcBtn').addEventListener('click', txhthpCalculate);
+  document.getElementById('txhthp-resetBtn').addEventListener('click', txhthpReset);
+
+  // Enter key
+  document.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && e.target.closest('#txhthp-calc')) txhthpCalculate();
+  });
+})();
+</script>
+
+</body>
+</html>
